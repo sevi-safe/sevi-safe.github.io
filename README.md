@@ -45,7 +45,7 @@ Use H.264 MP4 with fast start, about 1280 px wide.
 ## Things to update later
 
 - Replace the `Code (coming soon)` item in `index.html` with a link to the public repository.
-- Point the `Video` button in `index.html` to YouTube once the video is uploaded (it now jumps to the intro video).
+- The `YouTube` button opens https://youtu.be/WnJC8HK8yBM. The intro video on the page is a separate file in `static/videos/`.
 - The `Paper` button opens arXiv (2610.31829). `static/pdfs/` keeps a copy that the page no longer links to.
 - If desired, link the two author names to their homepages.
 

@@ -7,6 +7,7 @@
   <meta name="description" content="SEVI is a reliability-aware safety layer for real-world robot reinforcement learning. An Evidential Safety Critic predicts risk and epistemic uncertainty in one forward pass and hands control to a recovery policy when an action is unsafe or poorly supported by evidence.">
   <meta name="keywords" content="SEVI, safe reinforcement learning, real-world RL, evidential deep learning, uncertainty, robot manipulation">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEVI">
   <meta property="og:url" content="https://sevi-safe.github.io/">
   <meta property="og:title" content="SEVI: Safe Evidential Real-World Reinforcement Learning">
   <meta property="og:description" content="Reliability-aware safety intervention for real-world reinforcement learning.">
@@ -15,6 +16,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SEVI: Safe Evidential Real-World Reinforcement Learning, over a grid of Franka robot clips">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- The site name Google shows above the search result. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SEVI",
+    "alternateName": ["SEVI: Safe Evidential Real-World Reinforcement Learning", "sevi-safe.github.io"],
+    "url": "https://sevi-safe.github.io/"
+  }
+  </script>
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +53,8 @@
              <a class="hero-link" href="REPO_URL" target="_blank" rel="noopener"> ... Code</a> -->
         <span class="hero-link is-soon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5 M15.5 7.5 20 12l-4.5 4.5"/></svg>Code (coming soon)</span>
-        <!-- When the video is on YouTube, set href to its link, add target="_blank" rel="noopener", and rename it YouTube. -->
-        <a class="hero-link" href="#video">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path fill="currentColor" d="M10.2 9.2v5.6l4.8-2.8z"/></svg>Video</a>
+        <a class="hero-link" href="https://youtu.be/WnJC8HK8yBM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path fill="currentColor" d="M10.2 9.2v5.6l4.8-2.8z"/></svg>YouTube</a>
         <a class="hero-link" href="#bibtex">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h5.5v6.2c0 3.4-1.6 5.6-4.6 6.8 M13.5 5.5H19v6.2c0 3.4-1.6 5.6-4.6 6.8"/></svg>BibTeX</a>
       </nav>
