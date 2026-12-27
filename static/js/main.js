@@ -123,6 +123,60 @@
     show();
   })();
 
+  /* ---------- Simulation tasks: two clips in step, with the live log values above them ---------- */
+  (() => {
+    const DATA = window.SEVI_SIM, panel = $('#simPanel'), examples = $$('#simExamples button'), trained = $$('.sim-trained video');
+    const sides = $$('.sim-side', panel).map(el => ({ el, mode: el.dataset.mode, video: $('video', el), state: $('.sim-state', el), bar: $('.sim-bar i', el), result: $('.sim-result', el) }));
+    const main = sides.find(s => s.mode === 'on').video, other = sides.find(s => s.mode === 'off').video;
+    const STATES = [['Task policy in control', 'task'], ['Recovery policy in control', 'rec'], ['Alarm, but SEVI is off', 'bad']];
+    const file = (kind, name) => kind === 'video' ? `static/videos/sim/${name}.mp4?v=1` : `static/images/sim/${name}.jpg?v=1`;
+    let task, frame = 0;
+
+    const draw = () => {
+      const t = main.currentTime + 0.001, k = Math.max(0, task.examples.findLastIndex(e => t >= e.t)), ex = task.examples[k], m = task.meter;
+      examples.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); });
+      sides.forEach(s => {
+        const log = ex[s.mode], at = t - ex.t, i = log.steps.findLastIndex(p => at >= p[0]), step = log.steps[Math.max(0, i)], over = at >= log.end;
+        const [text, kind] = STATES[over ? 0 : i < 0 ? 0 : step[2]];
+        s.state.textContent = over ? 'Attempt over' : text;
+        s.el.dataset.state = over ? 'over' : kind;
+        s.bar.style.width = (i < 0 ? 0 : Math.min(1, step[1] / m.max) * 100) + '%';
+        s.bar.classList.toggle('high', i >= 0 && step[1] >= m.limit);
+        s.result.hidden = !over; s.result.textContent = log.text;
+      });
+    };
+    const align = far => { if (other.readyState && !other.seeking && Math.abs(other.currentTime - main.currentTime) > far) other.currentTime = main.currentTime; };
+    const follow = () => {
+      frame = 0; draw();
+      if (main.paused) return;
+      align(0.12);
+      if (other.paused && !main.seeking) play(other);
+      frame = requestAnimationFrame(follow);
+    };
+    const wake = () => { if (!frame) follow(); };
+    ['play', 'timeupdate'].forEach(n => main.addEventListener(n, wake));
+    main.addEventListener('pause', () => { other.pause(); align(0.02); draw(); });
+    ['seeked', 'loadeddata'].forEach(n => main.addEventListener(n, () => { align(0.02); wake(); }));
+    other.addEventListener('loadeddata', () => align(0.02));
+
+    const load = (v, name, label) => { v.poster = file('image', name); v.src = file('video', name); v.setAttribute('aria-label', label); };
+    const show = b => {
+      const key = b.dataset.key, name = b.firstChild.textContent;
+      task = DATA[key];
+      load(main, key + '_on', name + ' with SEVI on'); load(other, key + '_off', name + ' with SEVI off');
+      trained.forEach((v, i) => load(v, `${key}_trained_${i + 1}`, `${name}, successful attempt ${i + 1}`));
+      const m = task.meter;
+      $$('.sim-label', panel).forEach(e => { e.textContent = m.label; });
+      $$('.sim-limit', panel).forEach(e => { e.textContent = m.text; });
+      $$('.sim-bar b', panel).forEach(e => { e.style.left = m.limit / m.max * 100 + '%'; });
+      draw(); refresh();
+    };
+    examples.forEach((b, i) => b.addEventListener('click', () => { main.currentTime = task.examples[i].t; draw(); }));
+    const tabs = $$('.tabs button', panel);
+    group(tabs, show);
+    show(tabs[0]);
+  })();
+
   /* ---------- Copy BibTeX ---------- */
   $('#copyBibtex').addEventListener('click', async ev => {
     const b = ev.currentTarget;

@@ -28,6 +28,8 @@ No build step is required.
 | `static/js/method.js` | Method figure: which case is shown |
 | `static/js/charts.js` | Draws every chart (results, learning curves, data coverage, analysis tabs) |
 | `static/js/figure-data.js` | Numbers behind every chart |
+| `static/js/sim-data.js` | Simulation Tasks: the logged values shown above the clips |
+| `static/videos/sim/`, `static/images/sim/` | Simulation Tasks clips and their first frames. Made together with `sim-data.js`, so replace them together |
 | `preview.py` | Local preview server (not used by GitHub Pages) |
 | `static/videos/sevi_intro.mp4` | Narrated intro video at the top of the page |
 | `static/videos/` | Full-length source videos |

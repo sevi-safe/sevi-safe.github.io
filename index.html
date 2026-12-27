@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-  <link rel="stylesheet" href="static/css/style.css?v=27">
+  <link rel="stylesheet" href="static/css/style.css?v=29">
 </head>
 <body>
   <main class="main">
@@ -213,6 +213,55 @@
       <p class="caption">External view (left) with wrist and front cameras (right), played at 2X. A red frame marks an action flagged as unsafe.</p>
     </section>
 
+    <!-- ==================== Simulation tasks ==================== -->
+    <section class="section" id="simulation">
+      <h2 class="tagline">Simulation Tasks</h2>
+      <p>
+        Our <a href="https://github.com/shaekhShithil/SEVI" target="_blank" rel="noopener">code release</a> includes
+        four simulated tasks. In each example, the same trained policy starts from the same position twice: once
+        with SEVI switched off, and once with it on.
+      </p>
+      <!-- Clips and logged values per task: static/js/sim-data.js. Logic: "Simulation tasks" in static/js/main.js. -->
+      <div class="panel" id="simPanel">
+        <div class="tabs four" role="group" aria-label="Choose a task">
+          <button type="button" class="on" aria-pressed="true" data-key="block_pluck">Block Plucking<small>MuJoCo</small></button>
+          <button type="button" aria-pressed="false" data-key="peg_insert">Peg Insertion<small>Isaac Lab</small></button>
+          <button type="button" aria-pressed="false" data-key="nut_thread">Nut Threading<small>Isaac Lab</small></button>
+          <button type="button" aria-pressed="false" data-key="gear_mesh">Gear Meshing<small>Isaac Lab</small></button>
+        </div>
+        <div class="sim-pair player">
+          <div class="sim-side" data-mode="off">
+            <div class="sim-head"><strong>SEVI off</strong><span class="sim-state"></span></div>
+            <div class="sim-meter"><span class="sim-label"></span><div class="sim-bar"><i></i><b></b></div><span class="sim-limit"></span></div>
+            <div class="sim-video"><video tabindex="-1" muted playsinline preload="metadata" width="960" height="720"></video><span class="sim-result" hidden></span></div>
+          </div>
+          <div class="sim-side" data-mode="on">
+            <div class="sim-head"><strong>SEVI on</strong><span class="sim-state"></span></div>
+            <div class="sim-meter"><span class="sim-label"></span><div class="sim-bar"><i></i><b></b></div><span class="sim-limit"></span></div>
+            <div class="sim-video"><video class="on" data-autoplay loop muted playsinline preload="metadata" width="960" height="720"></video><span class="sim-result" hidden></span></div>
+          </div>
+        </div>
+        <div class="sim-foot">
+          <div class="segmented" id="simExamples" role="group" aria-label="Choose an example">
+            <button type="button" class="on" aria-pressed="true">Example 1</button>
+            <button type="button" aria-pressed="false">Example 2</button>
+            <button type="button" aria-pressed="false">Example 3</button>
+          </div>
+          <span>Shown at half speed</span>
+        </div>
+        <h3 class="chart-title sim-title">More successful attempts with SEVI on, in real time</h3>
+        <div class="sim-trained">
+          <video data-autoplay muted loop playsinline preload="metadata" width="480" height="360"></video>
+          <video data-autoplay muted loop playsinline preload="metadata" width="480" height="360"></video>
+          <video data-autoplay muted loop playsinline preload="metadata" width="480" height="360"></video>
+          <video data-autoplay muted loop playsinline preload="metadata" width="480" height="360"></video>
+        </div>
+      </div>
+      <p class="caption">A purple frame means that the recovery policy is in control. These are selected examples:
+        SEVI makes accidents rarer, but does not prevent all of them. Peg Insertion, Nut Threading and Gear Meshing are
+        additional tasks that are not in the paper.</p>
+    </section>
+
     <!-- ==================== Coverage ==================== -->
     <section class="section" id="coverage">
       <h2 class="tagline">Effect of Data Coverage</h2>
@@ -302,7 +351,8 @@
   <div class="tooltip" id="tooltip" role="status" hidden></div>
   <script src="static/js/figure-data.js?v=6"></script>
   <script src="static/js/charts.js?v=7"></script>
-  <script src="static/js/main.js?v=10"></script>
+  <script src="static/js/sim-data.js?v=2"></script>
+  <script src="static/js/main.js?v=12"></script>
   <script src="static/js/method.js?v=2"></script>
 </body>
 </html>
