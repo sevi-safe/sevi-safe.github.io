@@ -60,7 +60,6 @@ header { text-align: center; }
 }
 .hero-link svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 a.hero-link:hover, .copy-btn:hover { color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(40,32,16,.14); }
-.hero-link.is-soon { color: var(--ink-3); font-weight: 400; }
 
 /* ---------- Sections and text ---------- */
 .tagline { margin: 52px 0 12px; font-size: 24px; font-weight: 600; line-height: 1.35; text-align: center; color: #000; }
